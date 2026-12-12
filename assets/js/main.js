@@ -121,8 +121,11 @@
     if (el.closest('.hero') && document.querySelector('#intro:not(.fuera)')) return;
     if (el.getBoundingClientRect().top < innerHeight * .95) el.classList.add('visto');
   });
-  addEventListener('scroll', () => requestAnimationFrame(repaso), { passive: true });
-  setTimeout(repaso, 1500);
+  let tRep = 0;
+  addEventListener('scroll', () => { if (tRep) return; tRep = setTimeout(() => { tRep = 0; repaso(); }, 90); }, { passive: true });
+  addEventListener('resize', repaso); addEventListener('pageshow', repaso);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) repaso(); });
+  setTimeout(repaso, 1500); setTimeout(repaso, 4000);
   $$('.veta path').forEach(p => { try { p.style.setProperty('--l', Math.ceil(p.getTotalLength())); } catch (e) {} });
 
   /* ---------- Contadores ---------- */
@@ -183,7 +186,7 @@
   const lb = $('.lightbox');
   if (lb) {
     let lista = [], i = 0;
-    const ver = () => { $('img', lb).src = lista[i].href; $('img', lb).alt = $('img', lista[i])?.alt || ''; };
+    const ver = () => { if (!lista[i]) return; $('img', lb).src = lista[i].href; $('img', lb).alt = $('img', lista[i])?.alt || ''; };
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-lb] a'); if (!a) return; e.preventDefault();
       lista = $$('a', a.closest('[data-lb]')).filter(x => !x.classList.contains('oculto')); i = lista.indexOf(a); ver(); lb.classList.add('on');
