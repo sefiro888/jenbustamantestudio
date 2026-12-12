@@ -131,8 +131,8 @@ def head(titulo, desc, og='assets/img/og/inicio.jpg', extra='', og_desc=None):
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Jen Bustamante Studio">
 <meta property="og:url" content="{BASE}__PAGINA__">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(og_desc or desc)}">
-<meta property="og:image" content="{BASE}{og}?v={V}"><meta property="og:image:secure_url" content="{BASE}{og}?v={V}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(titulo)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(og_desc or desc)}"><meta name="twitter:image" content="{BASE}{og}?v={V}">
+<meta property="og:image" content="{BASE}{og}"><meta property="og:image:secure_url" content="{BASE}{og}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(titulo)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(og_desc or desc)}"><meta name="twitter:image" content="{BASE}{og}">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FUENTES}">
@@ -426,7 +426,7 @@ def pagina_inicio():
                     for i, (t, p, k) in enumerate(PACKS))
     reels = [('pestanas2', 'Extensiones', 'Mirada de impacto'), ('powder2', 'Powder brows', 'Efecto maquillaje'), ('laminado', 'Laminado', 'Cejas peinadas'), ('labios2', 'Labios', 'Color natural')]
     reels_html = ''.join(f'<div class="reel rv d{i % 3}"><video src="assets/video/{v}.mp4" poster="assets/video/{v}.jpg" muted loop playsinline data-auto preload="none"></video><button class="sonido" aria-label="Activar sonido"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg></button><span class="ig">{IG_SVG}</span><div class="rotulo"><b>{t}</b>{s}</div></div>' for i, (v, t, s) in enumerate(reels))
-    ld = {"@context": "https://schema.org", "@type": "BeautySalon", "name": "Jen Bustamante Studio", "image": "assets/img/og.jpg", "telephone": "+34635891097",
+    ld = {"@context": "https://schema.org", "@type": "BeautySalon", "name": "Jen Bustamante Studio", "image": BASE + "assets/img/og/inicio.jpg", "telephone": "+34635891097",
           "address": {"@type": "PostalAddress", "streetAddress": "Carrer dels Castillejos, 265", "postalCode": "08013", "addressLocality": "Barcelona", "addressCountry": "ES"},
           "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "44"}, "sameAs": [IG, FB, TK, TW],
           "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": a, "closes": c} for d, a, c in [("Monday", "11:00", "19:00"), ("Tuesday", "10:00", "19:00"), ("Wednesday", "10:00", "19:00"), ("Thursday", "10:00", "19:00"), ("Friday", "10:00", "19:00"), ("Saturday", "11:00", "15:00")]]}
