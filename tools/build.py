@@ -115,7 +115,10 @@ def img_g(nombre):
 # ---------------------------------------------------------------- plantilla
 FUENTES = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap'
 
-def head(titulo, desc, og='assets/img/og.jpg', extra=''):
+# Dirección pública de la web (cambiar si se pasa a dominio propio)
+BASE = 'https://sefiro888.github.io/jenbustamantestudio/'
+
+def head(titulo, desc, og='assets/img/og/inicio.jpg', extra='', og_desc=None):
     return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -124,8 +127,12 @@ def head(titulo, desc, og='assets/img/og.jpg', extra=''):
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0e0c0a">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{og}">
+<link rel="canonical" href="{BASE}__PAGINA__">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Jen Bustamante Studio">
+<meta property="og:url" content="{BASE}__PAGINA__">
+<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(og_desc or desc)}">
+<meta property="og:image" content="{BASE}{og}?v={V}"><meta property="og:image:secure_url" content="{BASE}{og}?v={V}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(titulo)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(og_desc or desc)}"><meta name="twitter:image" content="{BASE}{og}?v={V}">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FUENTES}">
@@ -340,6 +347,7 @@ def hero_pagina(img, ruta, h1a, h1b, sub, botones, chips='', cls='hero-pagina', 
 <h1 class="palabras"><span class="script">{h1a}</span> {h1b}</h1><p class="lead rv d1">{sub}</p><div class="botones rv d2">{botones}</div>{chips}</div></section>'''
 
 def escribir(nombre, contenido):
+    contenido = contenido.replace('__PAGINA__', '' if nombre == 'index.html' else nombre)
     open(P(nombre), 'w', encoding='utf-8').write(contenido)
     print('✓', nombre, f'{len(contenido) // 1024} KB')
 
@@ -424,7 +432,8 @@ def pagina_inicio():
           "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": a, "closes": c} for d, a, c in [("Monday", "11:00", "19:00"), ("Tuesday", "10:00", "19:00"), ("Wednesday", "10:00", "19:00"), ("Thursday", "10:00", "19:00"), ("Friday", "10:00", "19:00"), ("Saturday", "11:00", "15:00")]]}
     h = head('Jen Bustamante Studio · Cejas, pestañas y micropigmentación en Barcelona',
              'Estudio de belleza en Barcelona (Sagrada Família): extensiones y lifting de pestañas, diseño de cejas con hilo, laminado, micropigmentación de cejas y labios y faciales. 4,9★ en Treatwell. Reserva online.',
-             extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+             extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>',
+             og_desc='✨ Cejas, pestañas, micropigmentación y faciales junto a la Sagrada Família. Diseños a tu medida, 4,9★ en Treatwell y 5,0★ en Google. Reserva tu cita online en un minuto.')
     cuerpo = f'''{intro_html()}
 {portadas()}
 {marquesina(["Extensiones de pestañas", "Lifting coreano", "Diseño de cejas con hilo", "Laminado", "Powder brows", "Microblading", "Labios", "Eyeliner", "BB Glow", "Limpieza facial"], "oro")}
@@ -544,7 +553,7 @@ def pagina_servicio(s):
  <div class="centro" style="margin-top:2.6rem"><p style="margin-bottom:1rem;color:var(--tinta-2)">¿Tienes otra pregunta? Jen te responde personalmente.</p><a class="btn btn-wa" href="{wa("¡Hola Jen! Tengo una duda sobre " + s["nombre"].lower() + ":")}" target="_blank" rel="noopener">{WA_SVG} Preguntar por WhatsApp</a></div></div></section>
 <section class="sec-s crema"><div class="wrap"><div class="centro cab rv"><span class="eyebrow">Combínalo con</span><h2 class="titulo">También te puede <em>gustar</em></h2></div><div class="relacionados">{rel}</div></div></section>
 {cta_final(f"Reserva tu <em>{e(s['corto'].lower())}</em>", "Elige tu tratamiento, añade lo que quieras y escoge día y hora en un solo paso.")}'''
-    h = head(f'{s["nombre"]} en Barcelona · Jen Bustamante Studio', s['sub'], og=s['hero'],
+    h = head(f'{s["nombre"]} en Barcelona · Jen Bustamante Studio', s['sub'], og=f'assets/img/og/{s["slug"]}.jpg', og_desc=f'✨ {s["sub"]} Reserva online con Jen Bustamante Studio, junto a la Sagrada Família (Barcelona).',
              extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     escribir(f'{s["slug"]}.html', h + nav() + cuerpo + pie())
 
