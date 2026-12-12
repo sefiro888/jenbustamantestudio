@@ -226,17 +226,15 @@ def pie():
 <aside class="cajon" aria-hidden="true" aria-label="Tu reserva" role="dialog">
  <div class="c-cab"><div><small>Reserva online</small><h3>Tu cita con Jen</h3></div><button class="x" aria-label="Cerrar">×</button></div>
  <div class="c-cuerpo">
-  <div class="invitacion"><span class="script">Tu momento te espera</span><p>Reserva un espacio pensado solo para ti: diseño a tu medida, productos profesionales y la atención detallista de Jen. Elige tus tratamientos y escoge día y hora en un instante.</p></div>
+  <div class="invitacion"><span class="script">Tu momento te espera</span><p>Un espacio pensado solo para ti. Elige tus tratamientos y escoge día y hora en un instante.</p></div>
   <div class="pasos"><span>1 · Tratamientos</span><span>2 · Día y hora</span><span>3 · Confirmación</span></div>
   <div class="c-lista"></div>
   <input class="buscador" type="search" placeholder="Añadir otro tratamiento… (p. ej. cejas, lifting)" aria-label="Buscar tratamiento">
   <div class="sugerencias"></div>
  </div>
  <div class="c-pie">
-  <div class="totales"><span class="t-dur">Total</span><b>0 €</b></div>
-  <button class="btn btn-oro ir-horas">{ico("cal")} Ver horas disponibles</button>
-  <a class="btn btn-wa ir-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} Prefiero reservar por WhatsApp</a>
-  <p class="garantia">{ico("candado")} Agenda online oficial del estudio, gestionada con Treatwell. Eliges día y hora y recibes la confirmación al instante. Allí puedes encontrar además descuentos de última hora.</p>
+  <div class="c-fila"><div class="totales"><span class="t-dur">Total</span><b>0 €</b></div><button class="btn btn-oro ir-horas">{ico("cal")} Ver horas</button></div>
+  <div class="c-extra"><a class="ir-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} o reserva por WhatsApp</a><span class="garantia">{ico("candado")} Agenda oficial · confirmación al instante</span></div>
  </div>
 </aside>
 <div class="puente" aria-live="polite"><div><div class="aro-carga"><img src="assets/img/logo-jb-160.webp" alt=""></div><p>Abriendo la agenda de Jen…</p><small>Se abre en una pestaña nueva · tus tratamientos ya están seleccionados</small><div class="puente-alt"><a class="btn btn-oro puente-link" target="_blank" rel="noopener">Abrir la agenda</a><button class="btn btn-linea puente-volver">Volver a la web</button></div></div></div>
