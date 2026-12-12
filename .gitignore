@@ -1,0 +1,11 @@
+# Descargas en bruto de Instagram (la web usa las versiones optimizadas de assets/img)
+assets/ig/*
+!assets/ig/perfil.jpg
+data/instagram-raw.json
+data/instagram-full.json
+# Copias sueltas de los archivos del cliente (están en assets/originales)
+Gemini_Generated_Image_*
+# Entorno local
+.claude/
+__pycache__/
+*.pyc
