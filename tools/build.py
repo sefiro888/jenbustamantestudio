@@ -155,10 +155,23 @@ def nav(activo=''):
  </div>
 </header>
 <div class="movil" aria-label="Menú móvil">
- <a href="index.html">Inicio</a>
- <a href="servicios.html">Tratamientos <small>10</small></a><div class="sub">{sub}</div>
- <a href="reservar.html">Reservar cita</a><a href="antes-y-despues.html">Antes y después</a><a href="sobre-jen.html">Sobre Jen</a><a href="galeria.html">Galería</a><a href="cuidados.html">Cuidados</a><a href="contacto.html">Contacto</a>
- {redes_color('redes-color grande', True)}<div class="botones" style="display:flex;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap"><a class="btn btn-oro" href="reservar.html">Reservar</a><a class="btn btn-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} WhatsApp</a></div>
+ <div class="mv-cab"><img src="assets/img/logo-jb-160.webp" alt="" width="58" height="58"><span class="script">Resalta tu esencia</span></div>
+ <nav class="mv-links">
+  <a href="index.html"><i>01</i>Inicio</a>
+  <details class="mv-trat"><summary><i>02</i>Tratamientos <small>10</small><b class="mv-mas"></b></summary><div class="sub">{sub}<a class="ver-todos" href="servicios.html">Ver todos los tratamientos →</a></div></details>
+  <a href="antes-y-despues.html"><i>03</i>Antes y después</a>
+  <a href="sobre-jen.html"><i>04</i>Sobre Jen</a>
+  <a href="galeria.html"><i>05</i>Galería</a>
+  <a href="cuidados.html"><i>06</i>Cuidados</a>
+  <a href="contacto.html"><i>07</i>Contacto</a>
+ </nav>
+ <div class="mv-cta"><a class="mv-reservar" href="reservar.html">{ico("cal")}<span>Reservar mi cita</span></a><a class="mv-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a></div>
+ <div class="mv-pie">
+  <p class="mv-dato">{ico("pin")}<span>Carrer dels Castillejos, 265 · Barcelona</span></p>
+  <p class="mv-dato"><span class="estrellas">★★★★★</span><span><b>4,9</b> Treatwell · <b>5,0</b> Google</span></p>
+  <span class="mv-sig">Síguenos</span>
+  {redes_color('redes-color mv-redes')}
+ </div>
 </div>
 <main id="contenido">'''
 
